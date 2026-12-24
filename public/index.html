@@ -1,1 +1,88 @@
-
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="واجهة Ledo لتنظيم طلبات تنزيل الوسائط ومتابعتها.">
+  <title>Ledo Download</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./site.css">
+  <script src="./site.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="Ledo Download">
+        <img src="./mark.svg" width="42" height="42" alt="">
+        <span><b>Ledo</b><small>Download</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#download" data-ar="التنزيل" data-en="Download">التنزيل</a>
+        <a href="#how" data-ar="طريقة الاستخدام" data-en="How it works">طريقة الاستخدام</a>
+        <a href="#developer" data-ar="للمطورين" data-en="Developers">للمطورين</a>
+      </nav>
+      <button id="language" class="language" type="button" aria-label="Switch to English">English</button>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" id="download">
+      <div class="hero-content">
+        <h1 data-ar="تنزيل الفيديو مع Ledo" data-en="Download video with Ledo">تنزيل الفيديو مع Ledo</h1>
+        <p class="lead" data-ar="الصق رابط المحتوى، اختر الجودة، وتابع طلب التنزيل من مكان واحد." data-en="Paste a content link, choose a quality, and follow your download in one place.">الصق رابط المحتوى، اختر الجودة، وتابع طلب التنزيل من مكان واحد.</p>
+        <form id="download-form">
+          <label for="url" data-ar="رابط المحتوى" data-en="Content URL">رابط المحتوى</label>
+          <div class="url-field">
+            <input id="url" type="url" required maxlength="8192" dir="ltr" placeholder="https://example.com/video" autocomplete="url">
+            <button id="paste" type="button" data-ar="لصق" data-en="Paste">لصق</button>
+          </div>
+          <div class="options">
+            <label><span data-ar="الجودة" data-en="Quality">الجودة</span>
+              <select id="quality"><option value="best" data-ar="أفضل جودة" data-en="Best available">أفضل جودة</option><option>1080p</option><option>720p</option><option>480p</option><option>360p</option><option value="audio" data-ar="صوت فقط" data-en="Audio only">صوت فقط</option></select>
+            </label>
+            <label><span data-ar="نوع الرابط" data-en="Link type">نوع الرابط</span>
+              <select id="kind"><option value="video" data-ar="وسائط" data-en="Media">وسائط</option><option value="direct" data-ar="ملف مباشر" data-en="Direct file">ملف مباشر</option></select>
+            </label>
+          </div>
+          <div id="access" hidden><label for="code" data-ar="رمز الوصول" data-en="Access code">رمز الوصول</label><input id="code" type="password" autocomplete="current-password"></div>
+          <button id="submit" class="primary" type="submit" data-ar="إرسال طلب التنزيل" data-en="Request download">إرسال طلب التنزيل</button>
+          <p class="device-note" data-ar="يُجهّز الملف على جهاز Ledo المرتبط بالمفتاح." data-en="Files are prepared on the Ledo device associated with the key.">يُجهّز الملف على جهاز Ledo المرتبط بالمفتاح.</p>
+          <p id="notice" class="notice" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="hero-art"><img src="./hero.svg" alt="" width="470" height="340"></div>
+    </section>
+    <section id="status" class="status" hidden aria-live="polite">
+      <div class="status-heading"><h2 data-ar="حالة الطلب" data-en="Request status">حالة الطلب</h2><strong id="state"></strong></div>
+      <progress id="progress" max="100" value="0"></progress>
+      <p id="detail"></p>
+      <div class="actions"><button id="cancel" class="secondary" type="button" data-ar="إلغاء الطلب" data-en="Cancel request">إلغاء الطلب</button><a id="result" class="primary" target="_blank" rel="noopener noreferrer" hidden data-ar="فتح الملف على جهاز Ledo" data-en="Open file on Ledo device">فتح الملف على جهاز Ledo</a></div>
+    </section>
+    <section class="platforms">
+      <div class="section-title"><h2 data-ar="روابط الوسائط" data-en="Media links">روابط الوسائط</h2><p data-ar="أمثلة لمنصات يمكن تجربة روابطها حسب دعم Ledo." data-en="Examples of platforms to try, subject to Ledo support.">أمثلة لمنصات يمكن تجربة روابطها حسب دعم Ledo.</p></div>
+      <div class="platform-grid">
+        <div><span class="platform-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></span><b>YouTube</b></div>
+        <div><span class="platform-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v13a4 4 0 1 1-4-4m4-9c1 4 3 6 7 6"/></svg></span><b>TikTok</b></div>
+        <div><span class="platform-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></span><b>Instagram</b></div>
+        <div><span class="platform-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21V12h3l1-4h-4V6c0-1 1-2 2-2h2V1h-3c-4 0-5 3-5 6v1H7v4h3v9"/></svg></span><b>Facebook</b></div>
+      </div>
+    </section>
+    <section id="how" class="info-section">
+      <h2 data-ar="كيف يعمل التنزيل؟" data-en="How does it work?">كيف يعمل التنزيل؟</h2>
+      <div class="steps">
+        <article><span>01</span><h3 data-ar="أضف الرابط" data-en="Add a link">أضف الرابط</h3><p data-ar="انسخ رابط المحتوى الذي لديك إذن بتنزيله." data-en="Copy a link to content you have permission to download.">انسخ رابط المحتوى الذي لديك إذن بتنزيله.</p></article>
+        <article><span>02</span><h3 data-ar="اختر الإعدادات" data-en="Choose settings">اختر الإعدادات</h3><p data-ar="حدد نوع الرابط والجودة المناسبة." data-en="Select the link type and quality.">حدد نوع الرابط والجودة المناسبة.</p></article>
+        <article><span>03</span><h3 data-ar="تابع الطلب" data-en="Track the request">تابع الطلب</h3><p data-ar="يستلم تطبيق Ledo الطلب ويجهز الملف على جهازه." data-en="The Ledo app receives the request and prepares the file on its device.">يستلم تطبيق Ledo الطلب ويجهز الملف على جهازه.</p></article>
+      </div>
+    </section>
+    <section id="developer" class="developer">
+      <h2 data-ar="واجهة للمطورين" data-en="Developer API">واجهة للمطورين</h2>
+      <p data-ar="يتصل الموقع بخدمة Ledo من الخادم باستخدام إعدادات ملف .env. يبقى مفتاح API على الخادم." data-en="The site connects to Ledo from its server using .env settings. The API key stays on the server.">يتصل الموقع بخدمة Ledo من الخادم باستخدام إعدادات ملف .env. يبقى مفتاح API على الخادم.</p>
+      <pre dir="ltr"><code>LEDO_API_BASE_URL=https://your-worker.workers.dev/api/v1
+LEDO_API_KEY=ledo_...
+LEDO_LOCAL_APP_URL=http://127.0.0.1:8000</code></pre>
+    </section>
+  </main>
+  <footer><div class="shell">Ledo Download</div></footer>
+</body>
+</html>
