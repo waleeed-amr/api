@@ -11,7 +11,8 @@ const messages = {
   invalid:["تحقق من الرابط وأعد المحاولة.","Check the URL and try again."],
   clipboard:["تعذر قراءة الحافظة. الصق الرابط يدويًا.","Clipboard unavailable. Paste the link manually."],
   network:["تعذر الاتصال بالخدمة. حاول مجددًا.","Could not reach the service. Try again."],
-  local:["الملف على جهاز Ledo المرتبط بالمفتاح. افتحه من ذلك الجهاز.","The file is on the device associated with the Ledo key. Open it on that device."]
+  local:["الملف على جهاز Ledo المرتبط بالمفتاح. افتحه من ذلك الجهاز.","The file is on the device associated with the Ledo key. Open it on that device."],
+  staticHost:["الواجهة ظاهرة، لكن هذه الاستضافة الثابتة لا تشغّل خادم الموقع. ارفع الحزمة على استضافة Node.js واضبط ملف .env هناك.","The page is available, but this static host cannot run the site server. Deploy the package to a Node.js host and configure .env there."]
 };
 const tr = pair => pair[lang === "ar" ? 0 : 1];
 const notice = key => { $("notice").textContent = key ? tr(messages[key] || messages.network) : ""; };
@@ -34,7 +35,9 @@ async function api(path, method = "GET", data) {
   const response = await fetch(path, { method, credentials:"same-origin", cache:"no-store",
     ...(method === "GET" ? {} : { headers:{"Content-Type":"application/json"}, body:JSON.stringify(data || {}) }),
     signal:AbortSignal.timeout(20000) });
-  const result = await response.json();
+  let result;
+  try { result = await response.json(); }
+  catch { throw Object.assign(new Error(tr(messages.staticHost)), {code:"STATIC_HOST"}); }
   if (!response.ok) throw Object.assign(new Error(result.error || "Request failed."), {status:response.status});
   return result;
 }
@@ -107,5 +110,5 @@ $("cancel").addEventListener("click", async () => {
     const data = await api("/api/session"); authorized = data.authorized; configured = data.configured; updateAccess();
     if (data.last_request_id) { job = {id:data.last_request_id}; active = true; $("submit").disabled = true; poll(++generation, 100); }
   }
-  catch { $("submit").disabled = true; notice("network"); }
+  catch (error) { $("submit").disabled = true; notice(error.code === "STATIC_HOST" ? "staticHost" : "network"); }
 })();
